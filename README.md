@@ -45,6 +45,22 @@ Each image is the official visual asset used by that hub's own README. Select an
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
+---
+
+## Graph Topology Lead — Offline Contract
+
+**Hub role:** Graph Topology Lead (GRAPH_TOPOLOGY_LEAD)  
+**Parent authorization:** TRTT-GUP-SPIDER-WEB-MASTER-001 · TheRules PR #238  
+**Contract version:** 1.0.0
+
+This repository owns the role-specific structure and deterministic validation of caller-supplied graph topology. It does not own the canonical public repository registry, GUP planner, or Discovery Hub control plane.
+
+- [Graph Topology Contract](docs/GRAPH-TOPOLOGY-CONTRACT.md)
+- [Offline validator](graph_topology/contract.py)
+- [JSON Schema](schemas/graph-topology.schema.json)
+- [Unit tests](tests/test_graph_topology.py)
+
+**Trust boundary:** validation is local and deterministic. Repository names, IDs and visibility are supplied by the caller and are not independently fetched or verified. PASS means structural validation only; it is not authorization, provenance, live integration or runtime readiness. No network, credentials, subprocesses, file writes or GitHub mutations are performed by the validator.
 
 ---
 
@@ -56,4 +72,4 @@ This repository is listed in the [TRTT Voyage public Spider Web directory](https
 - **Technical dependency:** false.
 - **Canonical public registry:** [public-spider-web-graph.json](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
-This directory link does not assert a runtime, API, package, shared-data, deployment, or automated workflow integration. Implementation, external validation, production readiness, indexing, and search ranking are not established by this listing. This repository retains its own source history, purpose, licence, and technical boundaries.
+This directory link does not assert a runtime, API, package, shared-data, deployment, or automated workflow integration. Implementation, external validation, production readiness, indexing, and search ranking are not established by this listing. This repository retains its own purpose, source history, licence, technical boundaries, and maintenance status.
