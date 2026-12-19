@@ -16,7 +16,8 @@ on:
       - "graph_topology/**"
       - "schemas/graph-topology.schema.json"
       - "tests/**"
-      - "docs/GRAPH-TOPOLOGY-CONTRACT.md"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/graph-topology-contract.yml"
       - "README.md"
 
