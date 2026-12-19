@@ -1,0 +1,40 @@
+name: Graph Topology Contract
+
+on:
+  pull_request:
+    paths:
+      - "graph_topology/**"
+      - "schemas/graph-topology.schema.json"
+      - "tests/**"
+      - "docs/GRAPH-TOPOLOGY-CONTRACT.md"
+      - ".github/workflows/graph-topology-contract.yml"
+      - "README.md"
+  push:
+    branches: ["main"]
+    paths:
+      - "graph_topology/**"
+      - "schemas/graph-topology.schema.json"
+      - "tests/**"
+      - "docs/GRAPH-TOPOLOGY-CONTRACT.md"
+      - ".github/workflows/graph-topology-contract.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Validate Python source and tests
+        run: |
+          python -m compileall -q graph_topology tests
+          python -m unittest discover -s tests -v
+      - name: Validate JSON Schema syntax
+        run: python -m json.tool schemas/graph-topology.schema.json

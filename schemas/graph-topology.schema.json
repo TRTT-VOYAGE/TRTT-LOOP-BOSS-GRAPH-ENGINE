@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/graph-topology.schema.json",
+  "title": "TRTT Spider Graph Engine — Graph Topology Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "graph_id", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "graph_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_id", "repository", "role"],
+        "properties": {
+          "node_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+          "repository": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["full_name", "repository_id", "visibility"],
+            "properties": {
+              "full_name": {"type": "string", "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"},
+              "repository_id": {"type": "integer", "minimum": 1},
+              "visibility": {"type": "string", "const": "public"}
+            }
+          },
+          "role": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["edge_id", "source", "target", "relation"],
+        "properties": {
+          "edge_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+          "source": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+          "target": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._:-]{0,63}$"},
+          "relation": {"type": "string", "enum": ["depends_on", "integrates_with", "discovers"]}
+        }
+      }
+    }
+  }
+}
