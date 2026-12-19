@@ -143,7 +143,7 @@ def validate_graph(payload: Any) -> dict[str, Any]:
             _append_once(reasons, "EDGE_TARGET_UNKNOWN")
         if source == target and isinstance(source, str):
             _append_once(reasons, "SELF_EDGE")
-        if relation not in _RELATIONS:
+        if not isinstance(relation, str) or relation not in _RELATIONS:
             _append_once(reasons, "EDGE_RELATION_INVALID")
 
         if isinstance(source, str) and isinstance(target, str) and isinstance(relation, str):
