@@ -73,6 +73,12 @@ class PublicRegistryAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(RegistryInputError, "REGISTRY_EDGE_ENDPOINT_UNKNOWN"):
             registry_to_topology(registry)
 
+    def test_non_string_edge_endpoint_is_rejected_without_crashing(self):
+        registry = public_registry()
+        registry["edges"][0]["source"] = ["unexpected"]
+        with self.assertRaisesRegex(RegistryInputError, "REGISTRY_EDGE_ENDPOINT_UNKNOWN"):
+            registry_to_topology(registry)
+
 
 if __name__ == "__main__":
     unittest.main()
