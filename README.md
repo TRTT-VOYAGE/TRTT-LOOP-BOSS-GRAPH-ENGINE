@@ -73,3 +73,14 @@ This repository is listed in the [TRTT Voyage public Spider Web directory](https
 - **Canonical public registry:** [public-spider-web-graph.json](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
 This directory link does not assert a runtime, API, package, shared-data, deployment, or automated workflow integration. Implementation, external validation, production readiness, indexing, and search ranking are not established by this listing. This repository retains its own purpose, source history, licence, technical boundaries, and maintenance status.
+
+
+## Canonical Public Registry Adapter
+
+The Graph Engine can validate a caller-supplied snapshot of the canonical public Spider Web registry without duplicating that registry or claiming directory links are technical dependencies.
+
+- [Canonical registry source](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json)
+- [Adapter and mapping contract](docs/CANONICAL-PUBLIC-REGISTRY-ADAPTER.md)
+- [Offline adapter](scripts/validate_public_registry.py)
+
+Run `python scripts/validate_public_registry.py /path/to/public-spider-web-graph.json` after obtaining the snapshot. The adapter is offline and read-only; it maps public directory listings to `discovers` edges only. It does not fetch, copy, or independently authenticate the canonical source.
