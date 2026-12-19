@@ -76,7 +76,12 @@ def registry_to_topology(registry: Any) -> dict[str, Any]:
             raise RegistryInputError("REGISTRY_EDGE_INVALID")
         source = item.get("source")
         target = item.get("target")
-        if source not in node_ids or target not in node_ids:
+        if (
+            not isinstance(source, str)
+            or not isinstance(target, str)
+            or source not in node_ids
+            or target not in node_ids
+        ):
             raise RegistryInputError("REGISTRY_EDGE_ENDPOINT_UNKNOWN")
         if item.get("relationship") != "public_portfolio_listing":
             raise RegistryInputError("UNSUPPORTED_REGISTRY_RELATIONSHIP")
