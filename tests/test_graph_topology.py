@@ -119,6 +119,14 @@ class GraphTopologyContractTests(unittest.TestCase):
         payload["edges"][0]["relation"] = "writes_to"
         self.assertIn("EDGE_RELATION_INVALID", validate_graph(payload)["reasons"])
 
+
+    def test_non_string_relation_blocks_without_crashing(self):
+        payload = valid_graph()
+        payload["edges"][0]["relation"] = ["depends_on"]
+        result = validate_graph(payload)
+        self.assertEqual(result["decision"], "BLOCK")
+        self.assertIn("EDGE_RELATION_INVALID", result["reasons"])
+
     def test_dependency_cycle_blocks(self):
         payload = valid_graph()
         payload["edges"].append({
