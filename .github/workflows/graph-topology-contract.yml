@@ -6,7 +6,8 @@ on:
       - "graph_topology/**"
       - "schemas/graph-topology.schema.json"
       - "tests/**"
-      - "docs/GRAPH-TOPOLOGY-CONTRACT.md"
+      - "scripts/**"
+      - "docs/**"
       - ".github/workflows/graph-topology-contract.yml"
       - "README.md"
   push:
@@ -34,7 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Validate Python source and tests
         run: |
-          python -m compileall -q graph_topology tests
+          python -m compileall -q graph_topology scripts tests
           python -m unittest discover -s tests -v
       - name: Validate JSON Schema syntax
         run: python -m json.tool schemas/graph-topology.schema.json
