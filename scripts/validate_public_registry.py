@@ -71,7 +71,7 @@ def registry_to_topology(registry: Any) -> dict[str, Any]:
         raise RegistryInputError("DISCOVERY_HUB_NODE_MISSING")
 
     topology_edges: list[dict[str, str]] = []
-    for index, item in enumerate(edges, start=1):
+    for item in edges:
         if not isinstance(item, dict):
             raise RegistryInputError("REGISTRY_EDGE_INVALID")
         source = item.get("source")
@@ -90,11 +90,20 @@ def registry_to_topology(registry: Any) -> dict[str, Any]:
         if source != discovery_name:
             raise RegistryInputError("DIRECTORY_EDGE_SOURCE_NOT_DISCOVERY_HUB")
         topology_edges.append({
-            "edge_id": f"E{index:04d}",
+            "edge_id": "",
             "source": node_ids[source],
             "target": node_ids[target],
             "relation": "discovers",
         })
+
+    # Registry array order is not semantic. Canonicalize both collections so
+    # equivalent snapshots always produce byte-for-byte equivalent topology.
+    topology_nodes.sort(key=lambda node: node["node_id"])
+    topology_edges.sort(
+        key=lambda edge: (edge["source"], edge["target"], edge["relation"])
+    )
+    for index, edge in enumerate(topology_edges, start=1):
+        edge["edge_id"] = f"E{index:04d}"
 
     return {
         "schema_version": CONTRACT_VERSION,
