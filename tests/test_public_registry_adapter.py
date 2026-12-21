@@ -23,6 +23,12 @@ def public_registry():
                 "visibility": "public",
                 "hub": None,
             },
+            {
+                "id": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+                "github_repository_id": 1003,
+                "visibility": "public",
+                "hub": "agent_operations",
+            },
         ],
         "edges": [
             {
@@ -30,7 +36,13 @@ def public_registry():
                 "target": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
                 "relationship": "public_portfolio_listing",
                 "dependency": False,
-            }
+            },
+            {
+                "source": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
+                "target": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+                "relationship": "public_portfolio_listing",
+                "dependency": False,
+            },
         ],
     }
 
@@ -38,10 +50,28 @@ def public_registry():
 class PublicRegistryAdapterTests(unittest.TestCase):
     def test_directory_registry_maps_to_discovery_edges_only(self):
         graph = registry_to_topology(public_registry())
-        self.assertEqual(len(graph["nodes"]), 2)
-        self.assertEqual(len(graph["edges"]), 1)
-        self.assertEqual(graph["edges"][0]["relation"], "discovers")
+        self.assertEqual(len(graph["nodes"]), 3)
+        self.assertEqual(len(graph["edges"]), 2)
+        self.assertTrue(all(edge["relation"] == "discovers" for edge in graph["edges"]))
         self.assertEqual(validate_public_registry(public_registry())["decision"], "PASS")
+
+    def test_registry_array_order_does_not_change_topology(self):
+        original = public_registry()
+        reordered = public_registry()
+        reordered["nodes"].reverse()
+        reordered["edges"].reverse()
+        self.assertEqual(registry_to_topology(original), registry_to_topology(reordered))
+
+    def test_canonical_edge_ids_follow_sorted_endpoints(self):
+        graph = registry_to_topology(public_registry())
+        self.assertEqual(
+            graph["edges"],
+            sorted(
+                graph["edges"],
+                key=lambda edge: (edge["source"], edge["target"], edge["relation"]),
+            ),
+        )
+        self.assertEqual([edge["edge_id"] for edge in graph["edges"]], ["E0001", "E0002"])
 
     def test_private_repository_is_rejected(self):
         registry = public_registry()
