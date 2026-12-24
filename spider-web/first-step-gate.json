@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0011",
+  "batch_id": "DKLP-BATCH-02-2026-12-25",
+  "generation": 2,
+  "parent_task_id": "DKLP-0010",
+  "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+    "repository_id": 1492814947,
+    "visibility": "public",
+    "fork": false,
+    "archived": false,
+    "default_branch": "main",
+    "observed_base_sha": "d6cfae0b0c29bf655fbd77e0bcb104086cb3eb70"
+  },
+  "preflight": {
+    "readme": "PASS",
+    "repository_instructions": "No AGENTS.md, CONTRIBUTING.md or SECURITY.md found",
+    "license_file": "No LICENSE/LICENCE/COPYING file found; no third-party code copied",
+    "open_pull_requests": [],
+    "workflow_files": [
+      ".github/workflows/graph-topology-contract.yml"
+    ],
+    "workflow_execution": "NOT_TESTED",
+    "source_paths_reviewed": [
+      "graph_topology/contract.py",
+      "schemas/graph-topology.schema.json",
+      "tests/test_graph_topology.py",
+      "docs/GRAPH-TOPOLOGY-CONTRACT.md"
+    ],
+    "scope": "Record graph topology validator trust boundary: caller-supplied repository identities and visibility are structurally validated, not independently fetched or authenticated."
+  },
+  "spider_web": {
+    "node_manifest_path": ".github/TRTT-SPIDER-WEB-NODE.yml",
+    "node_manifest_status": "PRESENT_ON_MAIN",
+    "relationship": "scope_member_and_portfolio_listing_only",
+    "technical_edge_status": "NOT_VERIFIED",
+    "runtime_api_database_deployment": "NOT_TESTED"
+  },
+  "change": {
+    "purpose": "Add the repository-specific First-Step Gate evidence and reconcile the stale proposed node lifecycle state.",
+    "third_party_code_added": false,
+    "credentials_or_secrets_added": false,
+    "workflow_dispatch": false,
+    "production_deployment": false,
+    "merge_authority": "OWNER_ONLY",
+    "rollback": "Revert this PR commit; no data migration or runtime state is changed."
+  }
+}
